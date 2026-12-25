@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block main %}<div class="split"><aside><h2>Cover you can follow.</h2><p>Every application and reply, kept in one place.</p><em class="stamp">Insured</em></aside><section class="sheet"><h1>{{title}}</h1><p>{{intro}}</p>
+{% if button %}<form method="post">{% csrf_token %}{% for f in forms %}{{f.as_p}}{% endfor %}{% if reply %}<textarea name="admin_comment" maxlength="200" required aria-label="Reply"></textarea>{% endif %}<button>{{button}}</button></form>{% endif %}</section></div>{% endblock %}

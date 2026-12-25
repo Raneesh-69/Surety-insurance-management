@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block main %}
+<section class="hero full"><div><h1>Life is unpredictable. Your cover shouldn’t be.</h1><p>Pick a policy, apply in a minute and watch the decision arrive, all in one place.</p>
+<a class="btn" href="/customer/customersignup">Get covered</a> <a class="btn ghost" href="#plans">See policies</a></div>
+<div class="deck" aria-hidden="true"><i>Health</i><i>Motor</i><i><b>Surety</b>Certificate of cover<em class="stamp">Insured</em></i></div></section>
+<h2 id="plans">Policies you can apply for</h2><div class="plans">
+{% for p in policies %}<article><small>{{p.category}}</small><h3>{{p.policy_name}}</h3><b>₹{{p.sum_assurance}}</b><p>sum assured</p><dl><dt>Premium</dt><dd>₹{{p.premium}}</dd><dt>Tenure</dt><dd>{{p.tenure}}</dd></dl><a class="btn" href="/customer/customerclick">Log in to apply</a></article>
+{% empty %}<article><h3>No policies yet</h3><p>Policies appear here once an administrator adds them.</p></article>{% endfor %}</div>
+<h2>From sign-up to decision</h2><ol class="steps"><li><b>Create your account</b>Your name, address and mobile number.</li><li><b>Apply for a policy</b>Compare cover, premium and tenure first.</li><li><b>Track the decision</b>See whether it is pending, approved or rejected.</li></ol>
+<h2>Common questions</h2><details><summary>Can I apply for more than one policy?</summary><p>Yes. Each policy can have one active application.</p></details><details><summary>What if my application is rejected?</summary><p>You can apply for it again.</p></details><details><summary>How do I ask something else?</summary><p>Log in and send a question, or use the <a href="/contactus">contact page</a>.</p></details>
+<section class="cta"><h2>Ready when you are.</h2><a class="btn" href="/customer/customersignup">Create account</a></section>{% endblock %}

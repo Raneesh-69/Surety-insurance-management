@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block main %}<div class="top"><h1>{{title}}</h1>{% if add %}<a class="btn" href="{{add}}">Add new</a>{% endif %}</div>
+<input id="q" type="search" placeholder="Search this list" aria-label="Search this list">
+<div class="scroll"><table><tr>{% for h in heads %}<th>{{h}}</th>{% endfor %}<th></th></tr>
+{% for cells,actions in rows %}<tr class="row">{% for c in cells %}<td>{% if c == "Approved" or c == "Pending" or c == "Disapproved" %}<em class="stamp {{c}}">{% if c == "Disapproved" %}Rejected{% else %}{{c}}{% endif %}</em>{% else %}{{c}}{% endif %}</td>{% endfor %}<td class="acts">
+{% for label,url,post in actions %}{% if post %}<form method="post" action="{{url}}" {% if label == "Delete" %}onsubmit="return confirm('Delete this record?')"{% endif %}>{% csrf_token %}<button class="ghost">{{label}}</button></form>{% else %}<a class="btn ghost" href="{{url}}">{{label}}</a>{% endif %}{% endfor %}</td></tr>
+{% empty %}<tr><td colspan="9">Nothing here yet.</td></tr>{% endfor %}</table></div>
+<script>document.querySelectorAll('.row').forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=r.parentNode.rows[0].cells[i].textContent));q.oninput=()=>document.querySelectorAll('.row').forEach(r=>r.hidden=!r.textContent.toLowerCase().includes(q.value.toLowerCase()))</script>{% endblock %}

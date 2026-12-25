@@ -1,0 +1,15 @@
+databases:
+  - name: surety-db
+    plan: free
+services:
+  - type: web
+    name: surety-insurance
+    runtime: python
+    plan: free
+    buildCommand: bash build.sh
+    startCommand: gunicorn insurancemanagement.wsgi
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase: {name: surety-db, property: connectionString}

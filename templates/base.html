@@ -1,0 +1,10 @@
+{% load static %}<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{title|default:"Surety"}} | Surety Insurance</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'app.css' %}">
+<header><a class="logo" href="/">Surety</a><nav>
+{% if user.is_staff %}<a href="/admin-dashboard">Overview</a><a href="/admin-view-customer">Customers</a><a href="/admin-view-category">Categories</a><a href="/admin-view-policy">Policies</a><a href="/admin-view-policy-holder">Applications</a><a href="/admin-question">Questions</a>
+{% elif user.is_authenticated %}<a href="/customer/customer-dashboard">Overview</a><a href="/customer/apply-policy">Apply</a><a href="/customer/history">Applications</a><a href="/customer/question-history">Questions</a>
+{% else %}<a href="/customer/customerclick">Log in</a><a href="/adminlogin">Admin</a><a href="/contactus">Contact</a>{% endif %}
+{% if user.is_authenticated %}<form method="post" action="/logout">{% csrf_token %}<button class="ghost">Log out</button></form>{% endif %}</nav></header>
+<main>{% for m in messages %}<p class="toast {{m.tags}}">{{m}}</p>{% endfor %}{% block main %}{% endblock %}</main><footer><b>Surety</b><span>Insurance management, built with Django.</span><a href="/aboutus">About</a><a href="/contactus">Contact</a></footer><script>document.querySelectorAll("nav a").forEach(a=>a.pathname==location.pathname&&a.setAttribute("aria-current","page"))</script>

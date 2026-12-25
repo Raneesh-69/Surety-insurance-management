@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block main %}<section class="banner"><h1>{{title}}</h1><p>Here is where things stand today.</p></section>
+<div class="stats">{% for label,n,url in stats %}<a href="{{url}}"><b data-n="{{n}}">{{n}}</b>{{label}}</a>{% endfor %}</div>
+<section class="panel"><h2>Application status</h2><div class="meter">{% for s,n,pc in bars %}<i class="{{s}}" style="width:{{pc}}%"></i>{% endfor %}</div>
+<div class="legend">{% for s,n,pc in bars %}<p class="{{s}}"><b>{{n}}</b>{% if s == "Disapproved" %}Rejected{% else %}{{s}}{% endif %} ({{pc}}%)</p>{% endfor %}</div></section>
+<script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('[data-n]').forEach(e=>{let t=+e.dataset.n,s;requestAnimationFrame(function f(x){s=s||x;let k=Math.min((x-s)/700,1);e.textContent=Math.round(t*k);k<1&&requestAnimationFrame(f)})})</script>{% endblock %}
