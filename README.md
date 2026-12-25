@@ -6,7 +6,7 @@ Customers can browse available insurance policies, submit applications in minute
 
 ## 🚀 Live Demo
 
-- **Surety:** _(Add your live deployment URL here, e.g., Render URL)_
+- **Surety:** https://surety-insurance.onrender.com/
 
 ## ✨ Features
 
