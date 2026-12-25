@@ -1,2 +1,21 @@
-{% extends "base.html" %}{% block main %}<div class="split"><aside><h2>Cover you can follow.</h2><p>Every application and reply, kept in one place.</p><em class="stamp">Insured</em></aside><section class="sheet"><h1>{{title}}</h1><p>{{intro}}</p>
-{% if button %}<form method="post">{% csrf_token %}{% for f in forms %}{{f.as_p}}{% endfor %}{% if reply %}<textarea name="admin_comment" maxlength="200" required aria-label="Reply"></textarea>{% endif %}<button>{{button}}</button></form>{% endif %}</section></div>{% endblock %}
+{% extends "base.html" %}
+{% block main %}
+<div class="split">
+  <aside>
+    <div><span class="eyebrow">Surety, made simple</span><h2>Cover you can follow.</h2><p>Every application and reply, kept together in one clear place.</p></div>
+    <span class="aside-symbol" aria-hidden="true">S</span>
+  </aside>
+  <section class="sheet">
+    <span class="eyebrow">A step towards peace of mind</span>
+    <h1>{{title}}</h1>
+    {% if intro %}<p>{{intro}}</p>{% endif %}
+    {% if button %}
+      <form method="post">{% csrf_token %}
+        {% for f in forms %}{{f.as_p}}{% endfor %}
+        {% if reply %}<label for="admin-comment">Your reply</label><textarea class="reply-field" id="admin-comment" name="admin_comment" maxlength="200" required></textarea>{% endif %}
+        <button type="submit">{{button}}</button>
+      </form>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

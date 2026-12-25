@@ -1,10 +1,74 @@
-{% extends "base.html" %}{% block main %}
-<section class="hero full"><div><h1>Life is unpredictable. Your cover shouldn’t be.</h1><p>Pick a policy, apply in a minute and watch the decision arrive, all in one place.</p>
-<a class="btn" href="/customer/customersignup">Get covered</a> <a class="btn ghost" href="#plans">See policies</a></div>
-<div class="deck" aria-hidden="true"><i>Health</i><i>Motor</i><i><b>Surety</b>Certificate of cover<em class="stamp">Insured</em></i></div></section>
-<h2 id="plans">Policies you can apply for</h2><div class="plans">
-{% for p in policies %}<article><small>{{p.category}}</small><h3>{{p.policy_name}}</h3><b>₹{{p.sum_assurance}}</b><p>sum assured</p><dl><dt>Premium</dt><dd>₹{{p.premium}}</dd><dt>Tenure</dt><dd>{{p.tenure}}</dd></dl><a class="btn" href="/customer/customerclick">Log in to apply</a></article>
-{% empty %}<article><h3>No policies yet</h3><p>Policies appear here once an administrator adds them.</p></article>{% endfor %}</div>
-<h2>From sign-up to decision</h2><ol class="steps"><li><b>Create your account</b>Your name, address and mobile number.</li><li><b>Apply for a policy</b>Compare cover, premium and tenure first.</li><li><b>Track the decision</b>See whether it is pending, approved or rejected.</li></ol>
-<h2>Common questions</h2><details><summary>Can I apply for more than one policy?</summary><p>Yes. Each policy can have one active application.</p></details><details><summary>What if my application is rejected?</summary><p>You can apply for it again.</p></details><details><summary>How do I ask something else?</summary><p>Log in and send a question, or use the <a href="/contactus">contact page</a>.</p></details>
-<section class="cta"><h2>Ready when you are.</h2><a class="btn" href="/customer/customersignup">Create account</a></section>{% endblock %}
+{% extends "base.html" %}
+{% block main %}
+<section class="hero">
+  <div>
+    <span class="eyebrow">A little more peace of mind</span>
+    <h1>Life moves.<br>Your cover keeps up.</h1>
+    <p class="hero-copy">Find the right cover, apply without the paperwork maze, and follow every decision in one clear place.</p>
+    <div class="hero-actions">
+      <a class="btn" href="/customer/customersignup">Find your cover <span aria-hidden="true">→</span></a>
+      <a class="btn btn-secondary" href="#plans">Explore policies</a>
+    </div>
+  </div>
+  <div class="hero-art" aria-label="Illustration of a Surety insurance cover certificate">
+    <div class="hero-orbit" aria-hidden="true"></div>
+    <span class="floating-tag tag-one">Cover that fits</span>
+    <span class="floating-tag tag-two">Clear decisions</span>
+    <article class="cover-card">
+      <div class="cover-card-top"><span class="logo-mark" aria-hidden="true">S</span><span class="cover-card-label">Certificate of cover</span></div>
+      <h2>You're covered.</h2>
+      <p>Good things start with a little certainty.</p>
+      <span class="cover-check" aria-hidden="true">✓</span>
+    </article>
+  </div>
+</section>
+
+<section id="plans" aria-labelledby="plans-heading">
+  <div class="section-heading">
+    <div><span class="eyebrow">Made for real life</span><h2 id="plans-heading">Find your kind of cover.</h2></div>
+    <p>Explore the options, compare the details, and choose what feels right for you.</p>
+  </div>
+  <div class="plans">
+    {% for p in policies %}
+      <article class="plan-card">
+        <span class="plan-category">{{p.category}}</span>
+        <h3>{{p.policy_name}}</h3>
+        <div class="plan-amount">₹{{p.sum_assurance}}</div>
+        <span class="plan-amount-label">sum assured</span>
+        <div class="plan-details">
+          <div><span>Premium</span><strong>₹{{p.premium}}</strong></div>
+          <div><span>Tenure</span><strong>{{p.tenure}}</strong></div>
+        </div>
+        <a class="btn btn-secondary" href="/customer/customerclick">Log in to apply <span aria-hidden="true">→</span></a>
+      </article>
+    {% empty %}
+      <div class="empty-state"><h3>New policies are on their way</h3><p>There aren't any policies to explore just yet. Check back soon.</p></div>
+    {% endfor %}
+  </div>
+</section>
+
+<section aria-labelledby="steps-heading">
+  <div class="section-heading">
+    <div><span class="eyebrow">Simple from the start</span><h2 id="steps-heading">Three steps to feeling covered.</h2></div>
+  </div>
+  <div class="steps">
+    <article class="step-card"><h3>Create your account</h3><p>Set up your details in a few simple steps.</p></article>
+    <article class="step-card"><h3>Choose and apply</h3><p>Compare cover, premium, and tenure before you decide.</p></article>
+    <article class="step-card"><h3>Follow your application</h3><p>Check your status and get updates from your dashboard.</p></article>
+  </div>
+</section>
+
+<section aria-labelledby="faq-heading">
+  <div class="section-heading"><div><span class="eyebrow">Good to know</span><h2 id="faq-heading">A few common questions.</h2></div></div>
+  <div class="faq">
+    <details><summary>Can I apply for more than one policy?</summary><p>Yes. You can apply for different policies from your customer dashboard.</p></details>
+    <details><summary>How can I check an application?</summary><p>Log in to your account to see the current status of every application.</p></details>
+    <details><summary>What if I have another question?</summary><p>Send a message from your account, or <a href="/contactus">contact us</a>.</p></details>
+  </div>
+</section>
+
+<section class="cta-panel">
+  <div><h2>Ready for a little more certainty?</h2><p>Create an account and find cover that works for you.</p></div>
+  <a class="btn" href="/customer/customersignup">Create your account <span aria-hidden="true">→</span></a>
+</section>
+{% endblock %}

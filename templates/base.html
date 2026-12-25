@@ -1,10 +1,58 @@
-{% load static %}<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{{title|default:"Surety"}} | Surety Insurance</title>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{% static 'app.css' %}">
-<header><a class="logo" href="/">Surety</a><nav>
-{% if user.is_staff %}<a href="/admin-dashboard">Overview</a><a href="/admin-view-customer">Customers</a><a href="/admin-view-category">Categories</a><a href="/admin-view-policy">Policies</a><a href="/admin-view-policy-holder">Applications</a><a href="/admin-question">Questions</a>
-{% elif user.is_authenticated %}<a href="/customer/customer-dashboard">Overview</a><a href="/customer/apply-policy">Apply</a><a href="/customer/history">Applications</a><a href="/customer/question-history">Questions</a>
-{% else %}<a href="/customer/customerclick">Log in</a><a href="/adminlogin">Admin</a><a href="/contactus">Contact</a>{% endif %}
-{% if user.is_authenticated %}<form method="post" action="/logout">{% csrf_token %}<button class="ghost">Log out</button></form>{% endif %}</nav></header>
-<main>{% for m in messages %}<p class="toast {{m.tags}}">{{m}}</p>{% endfor %}{% block main %}{% endblock %}</main><footer><b>Surety</b><span>Insurance management, built with Django.</span><a href="/aboutus">About</a><a href="/contactus">Contact</a></footer><script>document.querySelectorAll("nav a").forEach(a=>a.pathname==location.pathname&&a.setAttribute("aria-current","page"))</script>
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173c36">
+  <title>{{title|default:"Surety"}} | Surety Insurance</title>
+  <link rel="stylesheet" href="{% static 'app.css' %}">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <a class="logo" href="/" aria-label="Surety home"><span class="logo-mark" aria-hidden="true">S</span>Surety</a>
+    <nav aria-label="Main navigation">
+      {% if user.is_staff %}
+        <a href="/admin-dashboard">Overview</a><a href="/admin-view-customer">Customers</a><a href="/admin-view-category">Categories</a><a href="/admin-view-policy">Policies</a><a href="/admin-view-policy-holder">Applications</a><a href="/admin-question">Questions</a>
+      {% elif user.is_authenticated %}
+        <a href="/customer/customer-dashboard">Overview</a><a href="/customer/apply-policy">Apply</a><a href="/customer/history">Applications</a><a href="/customer/question-history">Questions</a>
+      {% else %}
+        <a href="/customer/customerclick">Log in</a><a href="/adminlogin">Admin</a><a href="/contactus">Contact</a><a class="nav-cta" href="/customer/customersignup">Get covered</a>
+      {% endif %}
+      <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false" title="Toggle color theme">◐</button>
+      {% if user.is_authenticated %}
+        <form method="post" action="/logout">{% csrf_token %}<button class="nav-logout" type="submit">Log out</button></form>
+      {% endif %}
+    </nav>
+  </header>
+  <main id="main-content">
+    {% for m in messages %}<p class="toast {{m.tags}}" role="status">{{m}}</p>{% endfor %}
+    {% block main %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    <div><div class="footer-brand">Surety</div><p class="footer-copy">Insurance management, made clearer.</p></div>
+    <div class="footer-links"><a href="/aboutus">About</a><a href="/contactus">Contact</a><a href="/">Explore policies</a></div>
+  </footer>
+  <script>
+    const themeButton = document.querySelector(".theme-toggle");
+    const savedTheme = localStorage.getItem("surety-theme");
+    const initialTheme = savedTheme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.body.dataset.theme = initialTheme;
+    themeButton.setAttribute("aria-pressed", String(initialTheme === "dark"));
+    themeButton.setAttribute("aria-label", initialTheme === "dark" ? "Switch to light theme" : "Switch to dark theme");
+    themeButton.addEventListener("click", () => {
+      const nextTheme = document.body.dataset.theme === "dark" ? "light" : "dark";
+      document.body.dataset.theme = nextTheme;
+      localStorage.setItem("surety-theme", nextTheme);
+      themeButton.setAttribute("aria-pressed", String(nextTheme === "dark"));
+      themeButton.setAttribute("aria-label", nextTheme === "dark" ? "Switch to light theme" : "Switch to dark theme");
+    });
+    document.querySelectorAll("nav a").forEach(link => {
+      if (link.pathname.replace(/\/$/, "") === location.pathname.replace(/\/$/, "")) {
+        link.setAttribute("aria-current", "page");
+      }
+    });
+  </script>
+</body>
+</html>

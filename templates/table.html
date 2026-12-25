@@ -1,7 +1,62 @@
-{% extends "base.html" %}{% block main %}<div class="top"><h1>{{title}}</h1>{% if add %}<a class="btn" href="{{add}}">Add new</a>{% endif %}</div>
-<input id="q" type="search" placeholder="Search this list" aria-label="Search this list">
-<div class="scroll"><table><tr>{% for h in heads %}<th>{{h}}</th>{% endfor %}<th></th></tr>
-{% for cells,actions in rows %}<tr class="row">{% for c in cells %}<td>{% if c == "Approved" or c == "Pending" or c == "Disapproved" %}<em class="stamp {{c}}">{% if c == "Disapproved" %}Rejected{% else %}{{c}}{% endif %}</em>{% else %}{{c}}{% endif %}</td>{% endfor %}<td class="acts">
-{% for label,url,post in actions %}{% if post %}<form method="post" action="{{url}}" {% if label == "Delete" %}onsubmit="return confirm('Delete this record?')"{% endif %}>{% csrf_token %}<button class="ghost">{{label}}</button></form>{% else %}<a class="btn ghost" href="{{url}}">{{label}}</a>{% endif %}{% endfor %}</td></tr>
-{% empty %}<tr><td colspan="9">Nothing here yet.</td></tr>{% endfor %}</table></div>
-<script>document.querySelectorAll('.row').forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=r.parentNode.rows[0].cells[i].textContent));q.oninput=()=>document.querySelectorAll('.row').forEach(r=>r.hidden=!r.textContent.toLowerCase().includes(q.value.toLowerCase()))</script>{% endblock %}
+{% extends "base.html" %}
+{% block main %}
+<div class="top">
+  <div><span class="eyebrow">Manage with clarity</span><h1>{{title}}</h1></div>
+  {% if add %}<a class="btn" href="{{add}}">Add new <span aria-hidden="true">+</span></a>{% endif %}
+</div>
+<div class="table-tools">
+  <input id="table-search" type="search" placeholder="Search {{title|lower}}..." aria-label="Search this list" autocomplete="off">
+  <span class="table-count" id="table-count" aria-live="polite"></span>
+</div>
+<div class="scroll">
+  <table>
+    <thead><tr>{% for h in heads %}<th scope="col">{{h}}</th>{% endfor %}<th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead>
+    <tbody>
+      {% for cells,actions in rows %}
+        <tr class="row">
+          {% for c in cells %}
+            <td>{% if c == "Approved" or c == "Pending" or c == "Disapproved" %}<em class="status {{c}}">{% if c == "Disapproved" %}Rejected{% else %}{{c}}{% endif %}</em>{% else %}{{c}}{% endif %}</td>
+          {% endfor %}
+          <td class="acts">
+            {% for label,url,post in actions %}
+              {% if post %}
+                <form method="post" action="{{url}}" {% if label == "Delete" %}onsubmit="return confirm('Delete this record?')"{% endif %}>{% csrf_token %}<button class="btn-small{% if label == 'Delete' or label == 'Reject' %} btn-danger{% else %} btn-secondary{% endif %}" type="submit">{{label}}</button></form>
+              {% else %}
+                <a class="btn btn-small btn-secondary" href="{{url}}">{{label}}</a>
+              {% endif %}
+            {% endfor %}
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td class="empty-cell" colspan="9">Nothing here yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+<p class="empty-state" id="no-results" hidden>No results match your search. Try another word.</p>
+<script>
+  const searchInput = document.getElementById("table-search");
+  const tableRows = [...document.querySelectorAll("tr.row")];
+  const tableHeaders = [...document.querySelectorAll("thead th")];
+  const countLabel = document.getElementById("table-count");
+  const noResults = document.getElementById("no-results");
+  tableRows.forEach(row => [...row.cells].forEach((cell, index) => {
+    if (tableHeaders[index] && index < tableRows[0].cells.length - 1) {
+      cell.dataset.label = tableHeaders[index].textContent.trim();
+    }
+  }));
+  function filterRows() {
+    const query = searchInput.value.trim().toLocaleLowerCase();
+    let visibleCount = 0;
+    tableRows.forEach(row => {
+      const visible = row.textContent.toLocaleLowerCase().includes(query);
+      row.hidden = !visible;
+      if (visible) visibleCount += 1;
+    });
+    countLabel.textContent = `${visibleCount} ${visibleCount === 1 ? "record" : "records"}`;
+    noResults.hidden = !query || visibleCount !== 0 || tableRows.length === 0;
+  }
+  searchInput.addEventListener("input", filterRows);
+  filterRows();
+</script>
+{% endblock %}

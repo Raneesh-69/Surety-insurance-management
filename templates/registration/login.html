@@ -1,1 +1,16 @@
-{% extends "base.html" %}{% block main %}<div class="split"><aside><h2>Cover you can follow.</h2><p>Every application and reply, kept in one place.</p><em class="stamp">Insured</em></aside><section class="sheet"><h1>Log in</h1><form method="post">{% csrf_token %}{{form.as_p}}<button>Log in</button></form><p><a href="/customer/customersignup">Create a customer account</a></p></section></div>{% endblock %}
+{% extends "base.html" %}
+{% block main %}
+<div class="split">
+  <aside>
+    <div><span class="eyebrow">Good to have you back</span><h2>Cover you can follow.</h2><p>Every application and reply, kept together in one clear place.</p></div>
+    <span class="aside-symbol" aria-hidden="true">S</span>
+  </aside>
+  <section class="sheet">
+    <span class="eyebrow">Welcome back</span>
+    <h1>Log in</h1>
+    <p>Pick up right where you left off.</p>
+    <form method="post">{% csrf_token %}{{form.as_p}}<button type="submit">Log in <span aria-hidden="true">→</span></button></form>
+    <p class="account-link">New to Surety? <a href="/customer/customersignup">Create a customer account</a></p>
+  </section>
+</div>
+{% endblock %}
