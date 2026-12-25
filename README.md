@@ -15,7 +15,7 @@ Customers can browse available insurance policies, submit applications in minute
 - 👨‍💼 **Customer & Policy Management:** Administrators can manage registered customers, policies, and coverage records through the Django admin panel.
 - 🔄 **Approval Workflow Tracking:** Monitor applications from submission through final approval decision.
 - 🎨 **Modern Responsive UI:** Editorial landing page and certificate-of-cover visual design built for clarity and ease of use.
-- static **Static Asset Optimization:** Configured with WhiteNoise for reliable static file serving in production.
+
 - 🌐 **Production-Ready Web App:** Pre-configured with Gunicorn, `dj-database-url`, and PostgreSQL support for smooth cloud deployment.
 
 ## 🛠️ Tech Stack
